@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Schibsted Grotesk", sans-serif;
+  --font-body: "Hanken Grotesk", sans-serif;
+
+  --color-biel: #f7f5f2;
+  --color-grafit: #1c1c1a;
+  --color-bez: #cdb89f;
+  --color-terakota: #b5613f;
+  --color-szary: #7a766f;
+  --color-szary-jasny: #e8e4df;
+
+  --spacing-section: 7rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--color-biel);
+    color: var(--color-grafit);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-terakota);
+    color: var(--color-biel);
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .text-biel { color: var(--color-biel); }
+  .text-grafit { color: var(--color-grafit); }
+  .text-bez { color: var(--color-bez); }
+  .text-terakota { color: var(--color-terakota); }
+  .text-szary { color: var(--color-szary); }
+
+  .bg-biel { background-color: var(--color-biel); }
+  .bg-grafit { background-color: var(--color-grafit); }
+  .bg-bez { background-color: var(--color-bez); }
+  .bg-terakota { background-color: var(--color-terakota); }
+  .bg-szary-jasny { background-color: var(--color-szary-jasny); }
+
+  .border-bez { border-color: var(--color-bez); }
+  .border-szary-jasny { border-color: var(--color-szary-jasny); }
+  .border-grafit { border-color: var(--color-grafit); }
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.delay-1 { transition-delay: 0.1s; }
+.reveal.delay-2 { transition-delay: 0.2s; }
+.reveal.delay-3 { transition-delay: 0.3s; }
+.reveal.delay-4 { transition-delay: 0.4s; }
+.reveal.delay-5 { transition-delay: 0.5s; }
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Editorial divider */
+.divider-terakota {
+  display: block;
+  width: 3rem;
+  height: 2px;
+  background-color: var(--color-terakota);
+  margin-bottom: 1.5rem;
+}
