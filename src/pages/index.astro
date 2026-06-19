@@ -2,8 +2,18 @@
 import Layout from '../layouts/Layout.astro';
 import '../styles/global.css';
 
+const navLinks = [
+  { href: "#o-pracowni", label: "O pracowni" },
+  { href: "#realizacje", label: "Realizacje" },
+  { href: "#proces", label: "Proces" },
+  { href: "#uslugi", label: "Usługi" },
+  { href: "#opinie", label: "Opinie" },
+  { href: "#kontakt", label: "Kontakt" },
+];
+
 const projekty = [
   {
+    num: "01",
     nazwa: "Apartament na Powiślu",
     metraz: 87,
     rok: 2024,
@@ -11,6 +21,7 @@ const projekty = [
     opis: "Minimalistyczna przestrzeń z elementami industrialnymi i ciepłymi akcentami drewna."
   },
   {
+    num: "02",
     nazwa: "Dom w Konstancinie",
     metraz: 220,
     rok: 2024,
@@ -18,6 +29,7 @@ const projekty = [
     opis: "Nowoczesna rezydencja z otwartym planem i panoramicznym ogrodem zimowym."
   },
   {
+    num: "03",
     nazwa: "Penthouse Mokotów",
     metraz: 145,
     rok: 2023,
@@ -25,6 +37,7 @@ const projekty = [
     opis: "Ekskluzywny apartament z widokiem na panoramę Warszawy i tarasem 60 m²."
   },
   {
+    num: "04",
     nazwa: "Loft na Pradze",
     metraz: 110,
     rok: 2023,
@@ -32,6 +45,7 @@ const projekty = [
     opis: "Pofabryczna przestrzeń z zachowanymi oryginalnymi detalami i współczesnym designem."
   },
   {
+    num: "05",
     nazwa: "Willa w Wilanowie",
     metraz: 310,
     rok: 2022,
@@ -39,6 +53,7 @@ const projekty = [
     opis: "Klasyczna elegancja z nowoczesną funkcjonalnością na trzech kondygnacjach."
   },
   {
+    num: "06",
     nazwa: "Mieszkanie na Żoliborzu",
     metraz: 68,
     rok: 2022,
@@ -96,803 +111,706 @@ const etapy = [
     opis: "Finalny odbiór przestrzeni, stylizacja i sesja fotograficzna. Przekazujemy kompletne, gotowe do zamieszkania wnętrze."
   }
 ];
+
+const statystyki = [
+  { liczba: "12+", label: "Lat doświadczenia" },
+  { liczba: "180+", label: "Zrealizowanych projektów" },
+  { liczba: "8", label: "Nagród branżowych" },
+  { liczba: "97%", label: "Klientów wraca" },
+];
 ---
 
-<Layout>
-  <!-- NAWIGACJA -->
-  <header
-    id="nav"
-    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-    style="background: var(--color-grafit);"
-  >
-    <nav class="max-w-7xl mx-auto px-6 lg:px-10 h-16 lg:h-20 flex items-center justify-between">
+<Layout title="Forma Wnętrza | Pracownia Architektury Wnętrz" description="Forma Wnętrza — pracownia architektury wnętrz z Warszawy. Projektujemy przestrzenie, które łączą estetykę z funkcją. Kompleksowe projekty wnętrz, konsultacje i nadzór autorski.">
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- NAV — thin editorial bar                  -->
+  <!-- ══════════════════════════════════════════ -->
+  <header id="nav" class="fixed left-0 right-0 z-50 transition-all duration-500">
+    <div class="px-6 md:px-10 flex items-center justify-between h-14 md:h-16">
       <!-- Logo -->
-      <a href="#hero" class="flex flex-col leading-none group">
-        <span class="font-display font-bold text-base lg:text-lg text-white tracking-tight">Forma Wnętrza</span>
-        <span class="font-body text-[10px] lg:text-xs tracking-widest uppercase" style="color: var(--color-bez);">Pracownia Architektury Wnętrz</span>
+      <a href="#" class="flex items-baseline gap-3">
+        <span style="font-family: var(--font-display); font-weight: 600; font-style: italic; font-size: 1.15rem; letter-spacing: 0.01em; color: var(--color-grafit);">Forma Wnętrza</span>
+        <span style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-terakota);">Warszawa</span>
       </a>
 
-      <!-- Desktop menu -->
-      <ul class="hidden lg:flex items-center gap-8 font-body text-sm font-medium text-white/80">
-        <li><a href="#o-pracowni" class="hover:text-white transition-colors duration-200">O pracowni</a></li>
-        <li><a href="#realizacje" class="hover:text-white transition-colors duration-200">Realizacje</a></li>
-        <li><a href="#proces" class="hover:text-white transition-colors duration-200">Proces</a></li>
-        <li><a href="#uslugi" class="hover:text-white transition-colors duration-200">Usługi</a></li>
-        <li><a href="#opinie" class="hover:text-white transition-colors duration-200">Opinie</a></li>
-        <li><a href="#kontakt" class="hover:text-white transition-colors duration-200">Kontakt</a></li>
-      </ul>
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-8">
+        {navLinks.map(l => (
+          <a href={l.href}
+            style="font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-grafit); opacity: 0.5; transition: opacity 0.2s; text-decoration: none;"
+            onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.5'">{l.label}</a>
+        ))}
+      </nav>
 
-      <!-- CTA Button + hamburger -->
-      <div class="flex items-center gap-4">
-        <a
-          href="#kontakt"
-          class="hidden lg:inline-flex items-center px-5 py-2.5 font-body font-semibold text-sm transition-all duration-200"
-          style="background: var(--color-terakota); color: var(--color-biel);"
-          onmouseover="this.style.background='#9e4e30'"
-          onmouseout="this.style.background='var(--color-terakota)'"
-        >
-          Konsultacja
-        </a>
+      <a href="#kontakt" class="hidden md:inline-flex btn-arc">
+        Konsultacja →
+      </a>
 
-        <!-- Hamburger -->
-        <button
-          id="menu-toggle"
-          class="lg:hidden flex flex-col gap-1.5 p-2"
-          aria-label="Otwórz menu"
-          aria-expanded="false"
-        >
-          <span class="hamburger-line block w-6 h-0.5 bg-white transition-all duration-300 origin-center"></span>
-          <span class="hamburger-line block w-6 h-0.5 bg-white transition-all duration-300 origin-center"></span>
-          <span class="hamburger-line block w-6 h-0.5 bg-white transition-all duration-300 origin-center"></span>
-        </button>
-      </div>
-    </nav>
+      <!-- Burger -->
+      <button id="burger" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
+        <span class="block w-6 h-px" style="background: var(--color-grafit);"></span>
+        <span class="block w-6 h-px" style="background: var(--color-grafit);"></span>
+        <span class="block w-4 h-px" style="background: var(--color-grafit);"></span>
+      </button>
+    </div>
 
     <!-- Mobile menu -->
-    <div
-      id="mobile-menu"
-      class="lg:hidden overflow-hidden max-h-0 transition-all duration-300"
-      style="background: var(--color-grafit);"
-    >
-      <ul class="flex flex-col px-6 pb-6 pt-2 gap-4 font-body text-base font-medium text-white/80">
-        <li><a href="#o-pracowni" class="mobile-link block py-2 border-b hover:text-white transition-colors" style="border-color: rgba(255,255,255,0.1);">O pracowni</a></li>
-        <li><a href="#realizacje" class="mobile-link block py-2 border-b hover:text-white transition-colors" style="border-color: rgba(255,255,255,0.1);">Realizacje</a></li>
-        <li><a href="#proces" class="mobile-link block py-2 border-b hover:text-white transition-colors" style="border-color: rgba(255,255,255,0.1);">Proces</a></li>
-        <li><a href="#uslugi" class="mobile-link block py-2 border-b hover:text-white transition-colors" style="border-color: rgba(255,255,255,0.1);">Usługi</a></li>
-        <li><a href="#opinie" class="mobile-link block py-2 border-b hover:text-white transition-colors" style="border-color: rgba(255,255,255,0.1);">Opinie</a></li>
-        <li><a href="#kontakt" class="mobile-link block py-2 border-b hover:text-white transition-colors" style="border-color: rgba(255,255,255,0.1);">Kontakt</a></li>
-        <li class="pt-2">
-          <a
-            href="#kontakt"
-            class="mobile-link inline-flex items-center px-5 py-3 font-semibold text-sm w-full justify-center"
-            style="background: var(--color-terakota); color: var(--color-biel);"
-          >
-            Konsultacja
-          </a>
-        </li>
-      </ul>
+    <div id="mobile-menu" class="hidden md:hidden" style="background: var(--color-biel); border-top: 1px solid var(--color-linia);">
+      <nav class="flex flex-col px-6 py-6 gap-5">
+        {navLinks.map(l => (
+          <a href={l.href} style="font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-grafit); text-decoration: none;">{l.label}</a>
+        ))}
+        <a href="#kontakt" class="btn-arc mt-2 self-start">Konsultacja →</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section
-      id="hero"
-      class="relative min-h-screen flex items-end overflow-hidden"
-      style="background: var(--color-grafit);"
-    >
-      <!-- Background image -->
-      <div class="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1618221195?auto=format&fit=crop&w=1200&q=80"
-          alt="Wnętrze projektu Forma Wnętrza"
-          class="w-full h-full object-cover opacity-60"
-          loading="eager"
-        />
-        <!-- Gradient overlay -->
-        <div
-          class="absolute inset-0"
-          style="background: linear-gradient(to top, rgba(28,28,26,0.92) 0%, rgba(28,28,26,0.4) 50%, rgba(28,28,26,0.2) 100%);"
-        ></div>
+  <!-- ══════════════════════════════════════════ -->
+  <!-- HERO — ogromny editorial masthead         -->
+  <!-- ══════════════════════════════════════════ -->
+  <section style="background: var(--color-biel); padding-top: calc(2.25rem + 3.5rem); min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; position: relative;">
+
+    <!-- Top meta bar -->
+    <div class="px-6 md:px-10 py-3 flex items-center justify-between" style="border-top: 1px solid var(--color-linia); border-bottom: 1px solid var(--color-linia);">
+      <span style="font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-szary);">Pracownia · Warszawa · Est. 2012</span>
+      <span style="font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-szary);">Projekt wnętrz / 01</span>
+    </div>
+
+    <!-- Main editorial grid — asymmetric -->
+    <div class="flex-1 grid grid-cols-1 md:grid-cols-12 items-end" style="padding: 0; min-height: 60vh;">
+
+      <!-- LEFT — giant headline column (cols 1-8) -->
+      <div class="md:col-span-8 px-6 md:px-10 pt-8 md:pt-10 pb-8 reveal">
+        <!-- small label above -->
+        <div class="flex items-center gap-3 mb-6">
+          <span style="display: block; width: 2.5rem; height: 1px; background: var(--color-terakota);"></span>
+          <span style="font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-terakota);">Architektury wnętrz</span>
+        </div>
+
+        <!-- THE moment: giant Bodoni with extreme weight contrast -->
+        <h1 style="
+          font-family: var(--font-display);
+          font-weight: 300;
+          font-size: clamp(4.5rem, 11vw, 13rem);
+          line-height: 0.9;
+          letter-spacing: -0.04em;
+          color: var(--color-grafit);
+          margin: 0;
+        " class="reveal reveal-delay-1">
+          Forma<br>
+          <em style="font-style: italic; font-weight: 300; color: var(--color-terakota);">jest</em><br>
+          wszystkim.
+        </h1>
       </div>
 
-      <!-- Hero content -->
-      <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 pb-20 lg:pb-28 w-full">
-        <div class="max-w-4xl">
-          <p class="font-body text-xs tracking-widest uppercase mb-6 reveal" style="color: var(--color-bez);">
-            Pracownia Architektury Wnętrz — Warszawa
-          </p>
-          <h1 class="font-display font-extrabold text-white leading-none mb-8 reveal delay-1" style="font-size: clamp(2.8rem, 8vw, 7rem);">
-            Przestrzenie,<br />
-            <em class="not-italic" style="color: var(--color-bez);">które zostają</em><br />
-            w pamięci.
-          </h1>
-          <p class="font-body text-white/70 text-lg lg:text-xl max-w-xl mb-12 leading-relaxed reveal delay-2">
-            Projektujemy wnętrza łączące estetykę z precyzją. Każdy detal służy całości — od pierwszego szkicu po finalne wykończenie.
-          </p>
-          <div class="flex flex-wrap gap-4 reveal delay-3">
-            <a
-              href="#realizacje"
-              class="inline-flex items-center gap-2 px-7 py-4 font-body font-semibold text-sm transition-all duration-200"
-              style="background: var(--color-terakota); color: var(--color-biel);"
-              onmouseover="this.style.background='#9e4e30'"
-              onmouseout="this.style.background='var(--color-terakota)'"
-            >
-              Zobacz realizacje
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-            </a>
-            <a
-              href="#kontakt"
-              class="inline-flex items-center px-7 py-4 font-body font-semibold text-sm border transition-all duration-200 hover:bg-white/10"
-              style="border-color: rgba(255,255,255,0.3); color: white;"
-            >
-              Umów konsultację
-            </a>
+      <!-- RIGHT — info column, self-start, offset (cols 9-12) -->
+      <div class="md:col-span-4 px-6 md:pl-8 md:pr-10 pt-0 md:pt-0 pb-10 md:pb-16 reveal reveal-delay-2 flex flex-col justify-end" style="border-left: 1px solid var(--color-linia);">
+        <div style="font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-szary); margin-bottom: 1.5rem;">Forma Wnętrza</div>
+        <div class="h-rule" style="margin-bottom: 1.5rem;"></div>
+        <p style="font-family: var(--font-body); font-weight: 300; font-size: 0.92rem; line-height: 1.8; color: var(--color-szary); max-width: 28ch; margin-bottom: 2rem;">
+          Projektujemy wnętrza łączące precyzję z emocją. Każdy detal służy całości — od pierwszego szkicu po finalne wykończenie.
+        </p>
+        <a href="#realizacje" class="btn-arc" style="margin-bottom: 1rem;">Zobacz realizacje →</a>
+        <a href="#kontakt" class="btn-arc">Umów konsultację →</a>
+      </div>
+    </div>
+
+    <!-- Full-bleed image strip — the editorial photo moment -->
+    <div class="relative overflow-hidden reveal" style="height: clamp(200px, 32vw, 440px);">
+      <img
+        src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1800&q=85"
+        alt="Wnętrze projektu Forma Wnętrza"
+        style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block;"
+        loading="eager"
+      />
+      <!-- thin terakota line top -->
+      <div style="position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--color-terakota); opacity: 0.4;"></div>
+      <!-- caption watermark -->
+      <div style="position: absolute; bottom: 1.5rem; right: 2rem; font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(247,245,242,0.5);">Warszawa · 2024</div>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="grid grid-cols-2 md:grid-cols-4" style="border-top: 1px solid var(--color-linia);">
+      {statystyki.map((s, i) => (
+        <div class={`px-6 md:px-10 py-5 reveal reveal-delay-${i+1}`} style={`${i < 3 ? 'border-right: 1px solid var(--color-linia);' : ''}`}>
+          <div style="font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 3.5vw, 2.5rem); color: var(--color-grafit); line-height: 1;">{s.liczba}</div>
+          <div style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-szary); margin-top: 0.4rem;">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- O PRACOWNI — asymmetric 2-col editorial   -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="o-pracowni" style="background: var(--color-biel); padding: 6rem 0 5rem; overflow: hidden;">
+    <div class="px-6 md:px-10">
+
+      <!-- Section header with number -->
+      <div class="flex items-center gap-4 mb-14 reveal">
+        <span class="sec-num">01 / O pracowni</span>
+        <div style="flex: 1; height: 1px; background: var(--color-linia);"></div>
+      </div>
+
+      <!-- Asymmetric layout -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-0 items-start">
+
+        <!-- Vertical label — rotated (desktop) -->
+        <div class="hidden md:flex md:col-span-1 items-start justify-center pt-1">
+          <span style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-terakota); writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;">Estetyka · Precyzja · Emocja</span>
+        </div>
+
+        <!-- Wide text block (cols 2-6) -->
+        <div class="md:col-span-5 md:col-start-2 md:pr-10 reveal reveal-delay-1">
+          <h2 style="font-family: var(--font-display); font-weight: 300; font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1.05; letter-spacing: -0.02em; color: var(--color-grafit); margin-bottom: 1.5rem;">
+            Forma jest wyrazem<br>
+            <em style="font-style: italic; color: var(--color-terakota);">funkcji i emocji.</em>
+          </h2>
+          <div class="h-rule" style="margin-bottom: 1.5rem;"></div>
+          <div style="font-family: var(--font-body); font-weight: 300; font-size: 0.92rem; line-height: 1.85; color: var(--color-szary);">
+            <p style="margin-bottom: 1rem;">Forma Wnętrza to pracownia architektury wnętrz założona w 2012 roku przez Agnieszkę Malinowską-Kwit i Piotra Fiszera — duet architektów z pasją do materiałów, proporcji i światła.</p>
+            <p style="margin-bottom: 1rem;">Wierzymy, że dobre wnętrze to nie katalog trendów — to zapis osobowości i stylu życia swoich mieszkańców. Dlatego każdy projekt zaczynamy od słuchania.</p>
+            <p>Nasz zespół tworzy sześć osób — architektów, projektantów i koordynatorów — które razem odpowiadają za spójność i jakość każdej realizacji.</p>
+          </div>
+
+          <!-- Detail labels -->
+          <div class="flex flex-wrap gap-3 mt-8 reveal reveal-delay-2">
+            {["Projekt kompleksowy", "Konsultacje", "Nadzór autorski", "Od 2012"].map(c => (
+              <span style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-terakota); border: 1px solid var(--color-linia); padding: 0.3rem 0.7rem;">{c}</span>
+            ))}
           </div>
         </div>
 
-        <!-- Stats row -->
-        <div class="mt-20 pt-10 border-t flex flex-wrap gap-10" style="border-color: rgba(255,255,255,0.12);">
-          <div class="reveal delay-1">
-            <p class="font-display font-bold text-white" style="font-size: 2.5rem;">12+</p>
-            <p class="font-body text-xs tracking-widest uppercase" style="color: var(--color-szary);">Lat doświadczenia</p>
+        <!-- Image block — offset overlapping (cols 8-12) -->
+        <div class="md:col-span-5 md:col-start-8 reveal reveal-delay-2" style="position: relative;">
+          <div class="img-frame">
+            <img
+              src="https://images.unsplash.com/photo-1586023488?auto=format&fit=crop&w=900&q=80"
+              alt="Pracownia Forma Wnętrza"
+              style="width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block;"
+              loading="lazy"
+            />
           </div>
-          <div class="reveal delay-2">
-            <p class="font-display font-bold text-white" style="font-size: 2.5rem;">180+</p>
-            <p class="font-body text-xs tracking-widest uppercase" style="color: var(--color-szary);">Zrealizowanych projektów</p>
-          </div>
-          <div class="reveal delay-3">
-            <p class="font-display font-bold text-white" style="font-size: 2.5rem;">8</p>
-            <p class="font-body text-xs tracking-widest uppercase" style="color: var(--color-szary);">Nagród branżowych</p>
-          </div>
-          <div class="reveal delay-4">
-            <p class="font-display font-bold text-white" style="font-size: 2.5rem;">97%</p>
-            <p class="font-body text-xs tracking-widest uppercase" style="color: var(--color-szary);">Klientów wraca</p>
+          <!-- floating stat block — overlaps below -->
+          <div style="position: absolute; bottom: -2rem; left: -1.5rem; background: var(--color-grafit); color: var(--color-biel); padding: 1.2rem 1.6rem; z-index: 10;">
+            <div style="font-family: var(--font-display); font-weight: 600; font-style: italic; font-size: 2rem; line-height: 1; color: var(--color-terakota);">6</div>
+            <div style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 0.3rem; opacity: 0.6;">Architektów w zespole</div>
           </div>
         </div>
       </div>
 
-      <!-- Scroll indicator -->
-      <div class="absolute bottom-8 right-10 hidden lg:flex flex-col items-center gap-3 z-10">
-        <span class="font-body text-xs tracking-widest uppercase text-white/40" style="writing-mode: vertical-rl;">Scroll</span>
-        <div class="w-px h-12 bg-white/20 relative overflow-hidden">
-          <div class="w-px h-full bg-white/60 absolute top-0 animate-bounce"></div>
-        </div>
+      <!-- Values strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 mt-24 reveal" style="border-top: 1px solid var(--color-linia);">
+        {[
+          { sym: "—", title: "Proporcja", desc: "Każda decyzja projektowa wynika z precyzyjnie przemyślanego układu funkcjonalnego i kompozycji wizualnej." },
+          { sym: "—", title: "Materiał", desc: "Dobieramy materiały z pasją kolekcjonera: kamień, drewno, szkło, metal — każdy z historią i charakterem." },
+          { sym: "—", title: "Światło", desc: "Projekt oświetlenia to dla nas osobna dyscyplina. Naturalne i sztuczne — razem tworzą nastrój przestrzeni." },
+        ].map((v, i) => (
+          <div class={`reveal reveal-delay-${i+1}`} style={`padding: 2rem ${i > 0 ? '2rem' : '0'} 2rem ${i > 0 ? '2rem' : '0'}; ${i < 2 ? 'border-right: 1px solid var(--color-linia);' : ''}`}>
+            <div style="font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-terakota); margin-bottom: 0.8rem;">{v.sym}</div>
+            <h3 style="font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--color-grafit); margin-bottom: 0.6rem;">{v.title}</h3>
+            <p style="font-family: var(--font-body); font-weight: 300; font-size: 0.88rem; line-height: 1.75; color: var(--color-szary);">{v.desc}</p>
+          </div>
+        ))}
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- O PRACOWNI -->
-    <section id="o-pracowni" class="py-28 lg:py-40" style="background: var(--color-biel);">
-      <div class="max-w-7xl mx-auto px-6 lg:px-10">
-        <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          <!-- Text -->
-          <div>
-            <span class="divider-terakota reveal"></span>
-            <p class="font-body text-xs tracking-widest uppercase mb-4 reveal" style="color: var(--color-szary);">O pracowni</p>
-            <h2 class="font-display font-extrabold leading-tight mb-8 reveal delay-1" style="font-size: clamp(2rem, 4vw, 3.5rem); color: var(--color-grafit);">
-              Forma jest wyrazem<br />
-              <span style="color: var(--color-terakota);">funkcji i emocji.</span>
-            </h2>
-            <div class="font-body text-base leading-relaxed space-y-5 reveal delay-2" style="color: var(--color-szary);">
-              <p>
-                Forma Wnętrza to pracownia architektury wnętrz założona w 2012 roku przez Agnieszkę Malinowską-Kwit i Piotra Fiszera — duet architektów z pasją do materiałów, proporcji i światła.
-              </p>
-              <p>
-                Wierzymy, że dobre wnętrze to nie katalog trendów — to zapis osobowości i stylu życia swoich mieszkańców. Dlatego każdy projekt zaczynamy od słuchania. Rozumiemy, że przestrzeń, którą projektujemy, stanie się sceną dla codzienności naszych klientów.
-              </p>
-              <p>
-                Pracujemy z dbałością o każdy detal: od rozkładu funkcji po wykończenie powierzchni milimetr po milimetrze. Nasz zespół tworzy sześć osób — architektów, projektantów i koordynatorów projektów — które razem odpowiadają za spójność i jakość każdej realizacji.
-              </p>
+  <!-- ══════════════════════════════════════════ -->
+  <!-- REALIZACJE — editorial staggered layout   -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="realizacje" style="background: var(--color-biel); padding: 6rem 0; overflow: hidden;">
+    <div class="px-6 md:px-10">
+
+      <!-- Section header -->
+      <div class="flex items-center gap-4 mb-4 reveal">
+        <span class="sec-num">02 / Realizacje</span>
+        <div style="flex: 1; height: 1px; background: var(--color-linia);"></div>
+      </div>
+
+      <!-- Large section title — left-anchored -->
+      <h2 class="reveal reveal-delay-1" style="font-family: var(--font-display); font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height: 0.95; letter-spacing: -0.03em; color: var(--color-grafit); margin-bottom: 0.5rem;">
+        Wybrane<br>
+        <em style="font-style: italic; color: var(--color-terakota);">realizacje</em>
+      </h2>
+      <p class="reveal reveal-delay-2" style="font-family: var(--font-body); font-weight: 300; font-size: 0.9rem; color: var(--color-szary); max-width: 42ch; margin-bottom: 4rem; line-height: 1.75;">
+        Każdy projekt to indywidualna opowieść o przestrzeni. Poniżej wybrane realizacje z ostatnich trzech lat.
+      </p>
+
+      <!-- Alternating editorial layout: each project row -->
+      <div style="display: flex; flex-direction: column; gap: 0;">
+        {projekty.map((p, i) => (
+          <div class={`reveal reveal-delay-${(i%3)+1}`} style={`
+            display: grid;
+            grid-template-columns: ${i%2===0 ? '5rem 1fr 1.4fr' : '5rem 1.4fr 1fr'};
+            border-top: 1px solid var(--color-linia);
+            padding: 2.5rem 0;
+            align-items: start;
+            gap: 2rem;
+          `}>
+            <!-- Number col -->
+            <div style="font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.18em; color: var(--color-terakota); padding-top: 0.25rem;">{p.num}</div>
+
+            <!-- Text col -->
+            <div style={i%2!==0 ? 'order: 3' : 'order: 2'}>
+              <div style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-szary); margin-bottom: 0.75rem;">{p.metraz} m² · {p.rok}</div>
+              <h3 style="font-family: var(--font-display); font-weight: 400; font-style: italic; font-size: clamp(1.6rem, 3.2vw, 2.5rem); color: var(--color-grafit); margin-bottom: 0.75rem; line-height: 1.1;">{p.nazwa}</h3>
+              <p style="font-family: var(--font-body); font-weight: 300; font-size: 0.88rem; line-height: 1.78; color: var(--color-szary); max-width: 46ch;">{p.opis}</p>
             </div>
-            <div class="mt-10 flex flex-wrap gap-6 reveal delay-3">
-              <div class="text-center">
-                <p class="font-display font-bold text-3xl" style="color: var(--color-terakota);">2012</p>
-                <p class="font-body text-xs tracking-widest uppercase mt-1" style="color: var(--color-szary);">Rok założenia</p>
-              </div>
-              <div class="w-px" style="background: var(--color-szary-jasny);"></div>
-              <div class="text-center">
-                <p class="font-display font-bold text-3xl" style="color: var(--color-terakota);">6</p>
-                <p class="font-body text-xs tracking-widest uppercase mt-1" style="color: var(--color-szary);">Architektów</p>
-              </div>
-              <div class="w-px" style="background: var(--color-szary-jasny);"></div>
-              <div class="text-center">
-                <p class="font-display font-bold text-3xl" style="color: var(--color-terakota);">Warszawa</p>
-                <p class="font-body text-xs tracking-widest uppercase mt-1" style="color: var(--color-szary);">Siedziba</p>
-              </div>
-            </div>
-          </div>
 
-          <!-- Image -->
-          <div class="relative reveal delay-2">
-            <div class="aspect-[3/4] overflow-hidden">
+            <!-- Image col -->
+            <div style={`position: relative; ${i%2!==0 ? 'order: 2' : 'order: 3'}`}>
               <img
-                src="https://images.unsplash.com/photo-1586023493?auto=format&fit=crop&w=900&q=80"
-                alt="Pracownia Forma Wnętrza"
-                class="w-full h-full object-cover"
+                src={`https://images.unsplash.com/photo-${p.img}?auto=format&fit=crop&w=700&q=80`}
+                alt={p.nazwa}
+                style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; filter: grayscale(8%);"
                 loading="lazy"
               />
+              <!-- thin frame overlay -->
+              <div style="position: absolute; inset: 0; border: 1px solid var(--color-terakota); opacity: 0.15; pointer-events: none;"></div>
             </div>
-            <!-- Decorative element -->
-            <div
-              class="absolute -bottom-6 -left-6 w-32 h-32 hidden lg:block"
-              style="background: var(--color-terakota); opacity: 0.15;"
-            ></div>
-            <!-- Caption -->
-            <p class="font-body text-xs mt-4" style="color: var(--color-szary);">
-              Agnieszka Malinowska-Kwit i Piotr Fiszer — współzałożyciele pracowni
-            </p>
           </div>
-        </div>
+        ))}
       </div>
-    </section>
 
-    <!-- REALIZACJE -->
-    <section id="realizacje" class="py-28 lg:py-40" style="background: var(--color-szary-jasny);">
-      <div class="max-w-7xl mx-auto px-6 lg:px-10">
-        <div class="mb-16 lg:mb-20">
-          <span class="divider-terakota reveal"></span>
-          <p class="font-body text-xs tracking-widest uppercase mb-4 reveal" style="color: var(--color-szary);">Portfolio</p>
-          <div class="flex flex-wrap justify-between items-end gap-6">
-            <h2 class="font-display font-extrabold leading-tight reveal delay-1" style="font-size: clamp(2rem, 4vw, 3.5rem); color: var(--color-grafit);">
-              Wybrane<br />realizacje
-            </h2>
-            <p class="font-body text-base max-w-sm leading-relaxed reveal delay-2" style="color: var(--color-szary);">
-              Każdy projekt to indywidualna opowieść o przestrzeni i jej mieszkańcach. Poniżej wybrane realizacje z ostatnich trzech lat.
-            </p>
+      <div class="reveal" style="margin-top: 3rem; border-top: 1px solid var(--color-linia); padding-top: 2rem;">
+        <a href="#kontakt" class="btn-arc">Omów swój projekt →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- PROCES — dark band, editorial numbered    -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="proces" style="background: var(--color-grafit); padding: 6rem 0; position: relative; overflow: hidden;">
+    <!-- top line accent -->
+    <div style="position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--color-terakota), transparent); opacity: 0.4;"></div>
+
+    <div class="px-6 md:px-10">
+
+      <!-- Section header -->
+      <div class="flex items-center gap-4 mb-4 reveal">
+        <span style="font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-terakota);">03 / Proces</span>
+        <div style="flex: 1; height: 1px; background: rgba(247,245,242,0.1);"></div>
+      </div>
+
+      <h2 class="reveal reveal-delay-1" style="font-family: var(--font-display); font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height: 0.95; letter-spacing: -0.03em; color: var(--color-biel); margin-bottom: 4rem;">
+        Jak<br>
+        <em style="font-style: italic; color: var(--color-terakota);">pracujemy</em>
+      </h2>
+
+      <!-- 4-step horizontal strip -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-0" style="border-top: 1px solid rgba(247,245,242,0.1);">
+        {etapy.map((e, i) => (
+          <div class={`reveal reveal-delay-${i+1}`} style={`padding: 2.5rem 2rem 2.5rem 0; ${i < 3 ? 'border-right: 1px solid rgba(247,245,242,0.1);' : ''} ${i > 0 ? 'padding-left: 2rem;' : ''}`}>
+            <!-- Giant number -->
+            <div style={`font-family: var(--font-display); font-weight: 300; font-size: clamp(3.5rem, 6vw, 5rem); line-height: 1; color: ${i === 0 ? 'var(--color-terakota)' : 'rgba(247,245,242,0.08)'}; margin-bottom: 1.5rem;`}>{e.numer}</div>
+            <h3 style="font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--color-biel); margin-bottom: 0.75rem;">{e.nazwa}</h3>
+            <p style="font-family: var(--font-body); font-weight: 300; font-size: 0.85rem; line-height: 1.75; color: var(--color-szary);">{e.opis}</p>
           </div>
+        ))}
+      </div>
+
+      <!-- Bottom note -->
+      <div class="reveal" style="margin-top: 3rem; border-top: 1px solid rgba(247,245,242,0.08); padding-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;">
+        <p style="font-family: var(--font-body); font-weight: 300; font-size: 0.88rem; color: var(--color-szary); max-width: 52ch; line-height: 1.75;">
+          Średni czas realizacji projektu to 3–6 miesięcy. Zapewniamy pełną transparentność kosztów od pierwszego spotkania.
+        </p>
+        <a href="#kontakt" class="btn-arc-inv">Rozpocznij projekt →</a>
+      </div>
+    </div>
+
+    <!-- bottom line accent -->
+    <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--color-terakota), transparent); opacity: 0.4;"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- USŁUGI — light section, editorial list    -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="uslugi" style="background: var(--color-biel); padding: 6rem 0;">
+    <div class="px-6 md:px-10">
+
+      <!-- Section header -->
+      <div class="flex items-center gap-4 mb-4 reveal">
+        <span class="sec-num">04 / Usługi</span>
+        <div style="flex: 1; height: 1px; background: var(--color-linia);"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-0 items-start">
+
+        <!-- Left: sticky heading -->
+        <div class="md:col-span-4 reveal reveal-delay-1">
+          <h2 style="font-family: var(--font-display); font-weight: 300; font-size: clamp(2.5rem, 5.5vw, 4.5rem); line-height: 1.0; letter-spacing: -0.025em; color: var(--color-grafit); position: sticky; top: 6rem; margin-bottom: 1.5rem;">
+            Zakres<br>
+            <em style="font-style: italic; color: var(--color-terakota);">współpracy</em>
+          </h2>
+          <p style="font-family: var(--font-body); font-weight: 300; font-size: 0.88rem; line-height: 1.75; color: var(--color-szary); max-width: 28ch;">Każda usługa to osobna rozmowa — dopasowujemy zakres do Twoich potrzeb i etapu projektu.</p>
         </div>
 
-        <!-- Gallery grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px" style="background: var(--color-szary-jasny);">
-          {projekty.map((p, i) => (
-            <div class={`group relative overflow-hidden reveal delay-${(i % 3) + 1}`} style="background: var(--color-grafit);">
-              <div class="aspect-[4/5] overflow-hidden">
-                <img
-                  src={`https://images.unsplash.com/photo-${p.img}?auto=format&fit=crop&w=800&q=80`}
-                  alt={p.nazwa}
-                  class="w-full h-full object-cover opacity-80 transition-all duration-700 group-hover:opacity-100 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-              <!-- Overlay -->
-              <div
-                class="absolute inset-0 flex flex-col justify-end p-6 lg:p-8"
-                style="background: linear-gradient(to top, rgba(28,28,26,0.9) 0%, rgba(28,28,26,0) 60%);"
-              >
-                <div>
-                  <p class="font-body text-xs tracking-widest uppercase mb-2" style="color: var(--color-bez);">
-                    {p.metraz} m² · {p.rok}
-                  </p>
-                  <h3 class="font-display font-bold text-white text-xl mb-2">{p.nazwa}</h3>
-                  <p class="font-body text-sm text-white/60 leading-relaxed max-h-0 group-hover:max-h-20 overflow-hidden transition-all duration-500">
-                    {p.opis}
-                  </p>
+        <!-- Right: three service blocks as editorial rows -->
+        <div class="md:col-span-7 md:col-start-6">
+
+          <!-- Service 1 -->
+          <div class="reveal" style="padding: 2rem 0; border-top: 1px solid var(--color-linia);">
+            <div style="display: grid; grid-template-columns: 2.5rem 1fr; gap: 1.5rem; align-items: start;">
+              <div style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.16em; color: var(--color-terakota); padding-top: 0.3rem;">A</div>
+              <div>
+                <h3 style="font-family: var(--font-display); font-weight: 600; font-style: italic; font-size: clamp(1.3rem, 2.5vw, 1.8rem); color: var(--color-grafit); margin-bottom: 0.75rem;">Projekt Kompleksowy</h3>
+                <p style="font-family: var(--font-body); font-weight: 300; font-size: 0.88rem; line-height: 1.78; color: var(--color-szary); margin-bottom: 1rem;">
+                  Pełna obsługa od koncepcji po klucze. Obejmuje projekt koncepcyjny, techniczny, wizualizacje 3D, specyfikację materiałową i nadzór autorski przez cały czas realizacji.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                  {["Koncepcja + wizualizacje 3D", "Dokumentacja techniczna", "Dobór materiałów i mebli", "Nadzór i koordynacja ekip"].map(item => (
+                    <span style="font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-szary); border: 1px solid var(--color-linia); padding: 0.25rem 0.6rem;">{item}</span>
+                  ))}
                 </div>
               </div>
             </div>
-          ))}
-        </div>
-
-        <div class="mt-12 text-center reveal">
-          <a
-            href="#kontakt"
-            class="inline-flex items-center gap-2 font-body font-semibold text-sm border-b-2 pb-1 transition-colors duration-200"
-            style="color: var(--color-terakota); border-color: var(--color-terakota);"
-            onmouseover="this.style.color='var(--color-grafit)'; this.style.borderColor='var(--color-grafit)';"
-            onmouseout="this.style.color='var(--color-terakota)'; this.style.borderColor='var(--color-terakota)';"
-          >
-            Omów swój projekt z nami
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCES PROJEKTOWY -->
-    <section id="proces" class="py-28 lg:py-40" style="background: var(--color-grafit);">
-      <div class="max-w-7xl mx-auto px-6 lg:px-10">
-        <div class="mb-16 lg:mb-24">
-          <span class="divider-terakota reveal"></span>
-          <p class="font-body text-xs tracking-widest uppercase mb-4 reveal" style="color: var(--color-bez);">Jak pracujemy</p>
-          <h2 class="font-display font-extrabold text-white leading-tight reveal delay-1" style="font-size: clamp(2rem, 4vw, 3.5rem);">
-            Proces projektowy
-          </h2>
-        </div>
-
-        <!-- Process steps -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px" style="background: rgba(255,255,255,0.06);">
-          {etapy.map((e, i) => (
-            <div class={`p-8 lg:p-10 reveal delay-${i + 1}`} style="background: var(--color-grafit);">
-              <p class="font-display font-extrabold mb-6" style={`font-size: 3.5rem; line-height: 1; color: ${i === 0 ? 'var(--color-terakota)' : 'rgba(255,255,255,0.1)'};`}>
-                {e.numer}
-              </p>
-              <h3 class="font-display font-bold text-white text-xl mb-4">{e.nazwa}</h3>
-              <p class="font-body text-sm leading-relaxed" style="color: var(--color-szary);">{e.opis}</p>
-            </div>
-          ))}
-        </div>
-
-        <!-- Bottom note -->
-        <div class="mt-16 pt-10 border-t flex flex-wrap items-center justify-between gap-6 reveal" style="border-color: rgba(255,255,255,0.08);">
-          <p class="font-body text-sm max-w-lg leading-relaxed" style="color: var(--color-szary);">
-            Średni czas realizacji projektu to 3–6 miesięcy. Zapewniamy pełną transparentność kosztów od pierwszego spotkania.
-          </p>
-          <a
-            href="#kontakt"
-            class="inline-flex items-center gap-2 px-7 py-4 font-body font-semibold text-sm transition-all duration-200"
-            style="background: var(--color-terakota); color: var(--color-biel);"
-            onmouseover="this.style.background='#9e4e30'"
-            onmouseout="this.style.background='var(--color-terakota)'"
-          >
-            Rozpocznij projekt
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- USŁUGI -->
-    <section id="uslugi" class="py-28 lg:py-40" style="background: var(--color-biel);">
-      <div class="max-w-7xl mx-auto px-6 lg:px-10">
-        <div class="mb-16 lg:mb-20">
-          <span class="divider-terakota reveal"></span>
-          <p class="font-body text-xs tracking-widest uppercase mb-4 reveal" style="color: var(--color-szary);">Zakres współpracy</p>
-          <h2 class="font-display font-extrabold leading-tight reveal delay-1" style="font-size: clamp(2rem, 4vw, 3.5rem); color: var(--color-grafit);">
-            Nasze usługi
-          </h2>
-        </div>
-
-        <div class="grid lg:grid-cols-3 gap-px" style="background: var(--color-szary-jasny);">
-          <!-- Projekt kompleksowy -->
-          <div class="p-10 lg:p-12 reveal" style="background: var(--color-biel);">
-            <div class="w-12 h-12 mb-8 flex items-center justify-center" style="background: var(--color-szary-jasny);">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="color: var(--color-terakota);"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
-            </div>
-            <h3 class="font-display font-bold text-2xl mb-4" style="color: var(--color-grafit);">Projekt Kompleksowy</h3>
-            <p class="font-body text-sm leading-relaxed mb-6" style="color: var(--color-szary);">
-              Pełna obsługa od koncepcji po klucze. Obejmuje projekt koncepcyjny, techniczny, wizualizacje 3D, specyfikację materiałową i nadzór autorski przez cały czas realizacji.
-            </p>
-            <ul class="space-y-2 font-body text-sm" style="color: var(--color-szary);">
-              <li class="flex items-start gap-2">
-                <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background: var(--color-terakota);"></span>
-                Projekt koncepcyjny + wizualizacje 3D
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background: var(--color-terakota);"></span>
-                Dokumentacja techniczna dla wykonawców
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background: var(--color-terakota);"></span>
-                Dobór i zakup materiałów oraz mebli
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background: var(--color-terakota);"></span>
-                Nadzór autorski i koordynacja ekip
-              </li>
-            </ul>
           </div>
 
-          <!-- Konsultacje -->
-          <div class="p-10 lg:p-12 reveal delay-1" style="background: var(--color-grafit);">
-            <div class="w-12 h-12 mb-8 flex items-center justify-center" style="background: rgba(255,255,255,0.08);">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="color: var(--color-bez);"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>
+          <!-- Service 2 -->
+          <div class="reveal reveal-delay-1" style="padding: 2rem 0; border-top: 1px solid var(--color-linia);">
+            <div style="display: grid; grid-template-columns: 2.5rem 1fr; gap: 1.5rem; align-items: start;">
+              <div style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.16em; color: var(--color-terakota); padding-top: 0.3rem;">B</div>
+              <div>
+                <h3 style="font-family: var(--font-display); font-weight: 600; font-style: italic; font-size: clamp(1.3rem, 2.5vw, 1.8rem); color: var(--color-grafit); margin-bottom: 0.75rem;">Konsultacje</h3>
+                <p style="font-family: var(--font-body); font-weight: 300; font-size: 0.88rem; line-height: 1.78; color: var(--color-szary); margin-bottom: 1rem;">
+                  Jednorazowe lub cykliczne spotkania z architektem. Idealne dla osób planujących samodzielny remont lub szukających profesjonalnego spojrzenia na przestrzeń.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                  {["On-line lub na miejscu", "Analiza istniejącego układu", "Rekomendacje materiałowe", "Raport w 48h"].map(item => (
+                    <span style="font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-szary); border: 1px solid var(--color-linia); padding: 0.25rem 0.6rem;">{item}</span>
+                  ))}
+                </div>
+              </div>
             </div>
-            <h3 class="font-display font-bold text-2xl mb-4 text-white">Konsultacje</h3>
-            <p class="font-body text-sm leading-relaxed mb-6" style="color: var(--color-szary);">
-              Jednorazowe lub cykliczne spotkania z architektem. Idealne dla osób planujących samodzielny remont lub szukających profesjonalnego spojrzenia na przestrzeń.
-            </p>
-            <ul class="space-y-2 font-body text-sm" style="color: var(--color-szary);">
-              <li class="flex items-start gap-2">
-                <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background: var(--color-terakota);"></span>
-                Konsultacja on-line lub na miejscu
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background: var(--color-terakota);"></span>
-                Analiza istniejącego układu
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background: var(--color-terakota);"></span>
-                Rekomendacje materiałowe i kolorystyczne
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background: var(--color-terakota);"></span>
-                Raport po konsultacji w ciągu 48h
-              </li>
-            </ul>
           </div>
 
-          <!-- Nadzór autorski -->
-          <div class="p-10 lg:p-12 reveal delay-2" style="background: var(--color-biel);">
-            <div class="w-12 h-12 mb-8 flex items-center justify-center" style="background: var(--color-szary-jasny);">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="color: var(--color-terakota);"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <!-- Service 3 -->
+          <div class="reveal reveal-delay-2" style="padding: 2rem 0; border-top: 1px solid var(--color-linia);">
+            <div style="display: grid; grid-template-columns: 2.5rem 1fr; gap: 1.5rem; align-items: start;">
+              <div style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.16em; color: var(--color-terakota); padding-top: 0.3rem;">C</div>
+              <div>
+                <h3 style="font-family: var(--font-display); font-weight: 600; font-style: italic; font-size: clamp(1.3rem, 2.5vw, 1.8rem); color: var(--color-grafit); margin-bottom: 0.75rem;">Nadzór Autorski</h3>
+                <p style="font-family: var(--font-body); font-weight: 300; font-size: 0.88rem; line-height: 1.78; color: var(--color-szary); margin-bottom: 1rem;">
+                  Kontrola jakości i zgodności realizacji z dokumentacją projektową. Dla klientów, którzy posiadają już projekt i potrzebują profesjonalnego oka na budowie.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                  {["Regularne wizyty na budowie", "Kontrola zgodności z projektem", "Komunikacja z wykonawcami", "Raporty postępu"].map(item => (
+                    <span style="font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-szary); border: 1px solid var(--color-linia); padding: 0.25rem 0.6rem;">{item}</span>
+                  ))}
+                </div>
+              </div>
             </div>
-            <h3 class="font-display font-bold text-2xl mb-4" style="color: var(--color-grafit);">Nadzór Autorski</h3>
-            <p class="font-body text-sm leading-relaxed mb-6" style="color: var(--color-szary);">
-              Kontrola jakości i zgodności realizacji z dokumentacją projektową. Dla klientów, którzy posiadają już projekt i potrzebują profesjonalnego oka na budowie.
-            </p>
-            <ul class="space-y-2 font-body text-sm" style="color: var(--color-szary);">
-              <li class="flex items-start gap-2">
-                <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background: var(--color-terakota);"></span>
-                Regularne wizyty na budowie
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background: var(--color-terakota);"></span>
-                Kontrola zgodności z projektem
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background: var(--color-terakota);"></span>
-                Komunikacja z wykonawcami
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="mt-1.5 w-1 h-1 rounded-full shrink-0" style="background: var(--color-terakota);"></span>
-                Raporty postępu dla klienta
-              </li>
-            </ul>
+          </div>
+
+          <div class="reveal" style="border-top: 1px solid var(--color-linia); padding-top: 1.5rem;">
+            <a href="#kontakt" class="btn-arc">Zapytaj o współpracę →</a>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- OPINIE KLIENTÓW -->
-    <section id="opinie" class="py-28 lg:py-40 overflow-hidden" style="background: var(--color-szary-jasny);">
-      <div class="max-w-7xl mx-auto px-6 lg:px-10">
-        <div class="mb-16 lg:mb-20">
-          <span class="divider-terakota reveal"></span>
-          <p class="font-body text-xs tracking-widest uppercase mb-4 reveal" style="color: var(--color-szary);">Klienci</p>
-          <h2 class="font-display font-extrabold leading-tight reveal delay-1" style="font-size: clamp(2rem, 4vw, 3.5rem); color: var(--color-grafit);">
-            Co mówią<br />nasi klienci
+  <!-- ══════════════════════════════════════════ -->
+  <!-- OPINIE — editorial quote layout           -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="opinie" style="background: var(--color-biel); padding: 6rem 0; overflow: hidden;">
+    <div class="px-6 md:px-10">
+
+      <!-- Section header -->
+      <div class="flex items-center gap-4 mb-4 reveal">
+        <span class="sec-num">05 / Opinie</span>
+        <div style="flex: 1; height: 1px; background: var(--color-linia);"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 items-start gap-8 md:gap-0">
+
+        <!-- Left: pull-quote heading + rating -->
+        <div class="md:col-span-4 reveal reveal-delay-1">
+          <h2 style="font-family: var(--font-display); font-weight: 300; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; color: var(--color-grafit); margin-bottom: 1.5rem;">
+            Co mówią<br>nasi<br>
+            <em style="font-style: italic; color: var(--color-terakota);">klienci</em>
           </h2>
+          <!-- Rating block -->
+          <div style="border-top: 1px solid var(--color-linia); padding-top: 1.5rem; margin-top: 2rem;">
+            <div style="font-family: var(--font-display); font-weight: 600; font-size: 2.5rem; color: var(--color-grafit); line-height: 1;">4.9</div>
+            <div style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-szary); margin-top: 0.3rem;">na 5.0 · Google · 240+ recenzji</div>
+            <div style="margin-top: 0.6rem; display: flex; gap: 0.25rem;">
+              {[1,2,3,4,5].map(() => (
+                <span style="color: var(--color-terakota); font-size: 0.9rem;">★</span>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-px" style="background: var(--color-szary-jasny);">
+        <!-- Right: testimonials as editorial quotes -->
+        <div class="md:col-span-7 md:col-start-6 flex flex-col gap-0">
           {opinie.map((o, i) => (
-            <div class={`p-8 lg:p-10 reveal delay-${(i % 2) + 1}`} style="background: var(--color-biel);">
-              <!-- Quote mark -->
-              <p class="font-display font-extrabold mb-6" style={`font-size: 4rem; line-height: 1; color: var(--color-szary-jasny);`}>&ldquo;</p>
-              <p class="font-body text-base leading-relaxed mb-8" style="color: var(--color-grafit);">{o.tekst}</p>
-              <div class="flex items-center gap-4 pt-6 border-t" style="border-color: var(--color-szary-jasny);">
-                <div
-                  class="w-12 h-12 rounded-full flex items-center justify-center font-display font-bold text-sm text-white shrink-0"
-                  style="background: var(--color-terakota);"
-                >
-                  {o.inicjaly}
+            <blockquote class={`reveal reveal-delay-${(i%3)+1}`} style={`padding: 2rem 0; ${i < opinie.length-1 ? 'border-bottom: 1px solid var(--color-linia);' : ''}`}>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                <div style="display: flex; gap: 0.2rem;">
+                  {[1,2,3,4,5].map(() => <span style="color: var(--color-terakota); font-size: 0.7rem;">★</span>)}
                 </div>
-                <div>
-                  <p class="font-display font-bold text-base" style="color: var(--color-grafit);">{o.imie}</p>
-                  <p class="font-body text-xs" style="color: var(--color-szary);">{o.stanowisko}</p>
-                </div>
+                <span style="font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-szary); border: 1px solid var(--color-linia); padding: 0.2rem 0.6rem;">{o.inicjaly}</span>
               </div>
-            </div>
+              <!-- Quote in italic Bodoni -->
+              <p style="font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.7; color: var(--color-grafit); margin-bottom: 1rem;">
+                &ldquo;{o.tekst}&rdquo;
+              </p>
+              <div style="display: flex; align-items: baseline; gap: 0.5rem;">
+                <span style="font-family: var(--font-body); font-weight: 500; font-size: 0.85rem; color: var(--color-grafit);">{o.imie}</span>
+                <span style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.1em; color: var(--color-szary);">{o.stanowisko}</span>
+              </div>
+            </blockquote>
           ))}
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- KONTAKT -->
-    <section id="kontakt" class="py-28 lg:py-40" style="background: var(--color-biel);">
-      <div class="max-w-7xl mx-auto px-6 lg:px-10">
-        <div class="mb-16 lg:mb-20">
-          <span class="divider-terakota reveal"></span>
-          <p class="font-body text-xs tracking-widest uppercase mb-4 reveal" style="color: var(--color-szary);">Kontakt</p>
-          <h2 class="font-display font-extrabold leading-tight reveal delay-1" style="font-size: clamp(2rem, 4vw, 3.5rem); color: var(--color-grafit);">
-            Porozmawiajmy<br />
-            <span style="color: var(--color-terakota);">o Twoim projekcie</span>
-          </h2>
-        </div>
+  <!-- ══════════════════════════════════════════ -->
+  <!-- KONTAKT — form + mapa                     -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="kontakt" style="background: var(--color-biel); padding: 6rem 0;">
+    <div class="px-6 md:px-10">
 
-        <div class="grid lg:grid-cols-2 gap-16 lg:gap-24">
-          <!-- Form -->
-          <div class="reveal">
-            <form class="space-y-6" novalidate>
-              <div class="grid sm:grid-cols-2 gap-6">
-                <div>
-                  <label class="block font-body text-xs tracking-widest uppercase mb-2" style="color: var(--color-szary);" for="imie">Imię i nazwisko</label>
-                  <input
-                    id="imie"
-                    type="text"
-                    name="imie"
-                    placeholder="Jan Kowalski"
-                    required
-                    class="w-full px-4 py-3 font-body text-sm border-b bg-transparent outline-none transition-colors duration-200 focus:border-b-2"
-                    style="border-color: var(--color-szary-jasny); color: var(--color-grafit);"
-                    onfocus="this.style.borderColor='var(--color-terakota)'"
-                    onblur="this.style.borderColor='var(--color-szary-jasny)'"
-                  />
-                </div>
-                <div>
-                  <label class="block font-body text-xs tracking-widest uppercase mb-2" style="color: var(--color-szary);" for="email">E-mail</label>
-                  <input
-                    id="email"
-                    type="email"
-                    name="email"
-                    placeholder="jan@firma.pl"
-                    required
-                    class="w-full px-4 py-3 font-body text-sm border-b bg-transparent outline-none transition-colors duration-200"
-                    style="border-color: var(--color-szary-jasny); color: var(--color-grafit);"
-                    onfocus="this.style.borderColor='var(--color-terakota)'"
-                    onblur="this.style.borderColor='var(--color-szary-jasny)'"
-                  />
-                </div>
-              </div>
-
-              <div class="grid sm:grid-cols-2 gap-6">
-                <div>
-                  <label class="block font-body text-xs tracking-widest uppercase mb-2" style="color: var(--color-szary);" for="telefon">Telefon</label>
-                  <input
-                    id="telefon"
-                    type="tel"
-                    name="telefon"
-                    placeholder="+48 600 000 000"
-                    class="w-full px-4 py-3 font-body text-sm border-b bg-transparent outline-none transition-colors duration-200"
-                    style="border-color: var(--color-szary-jasny); color: var(--color-grafit);"
-                    onfocus="this.style.borderColor='var(--color-terakota)'"
-                    onblur="this.style.borderColor='var(--color-szary-jasny)'"
-                  />
-                </div>
-                <div>
-                  <label class="block font-body text-xs tracking-widest uppercase mb-2" style="color: var(--color-szary);" for="projekt">Rodzaj projektu</label>
-                  <select
-                    id="projekt"
-                    name="projekt"
-                    class="w-full px-4 py-3 font-body text-sm border-b bg-transparent outline-none transition-colors duration-200 appearance-none cursor-pointer"
-                    style="border-color: var(--color-szary-jasny); color: var(--color-grafit);"
-                    onfocus="this.style.borderColor='var(--color-terakota)'"
-                    onblur="this.style.borderColor='var(--color-szary-jasny)'"
-                  >
-                    <option value="">Wybierz...</option>
-                    <option value="projekt-kompleksowy">Projekt kompleksowy</option>
-                    <option value="konsultacja">Konsultacja</option>
-                    <option value="nadzor">Nadzór autorski</option>
-                    <option value="inne">Inne</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label class="block font-body text-xs tracking-widest uppercase mb-2" style="color: var(--color-szary);" for="wiadomosc">Wiadomość</label>
-                <textarea
-                  id="wiadomosc"
-                  name="wiadomosc"
-                  rows="5"
-                  placeholder="Opisz krótko swój projekt — metraż, lokalizacja, planowany termin..."
-                  required
-                  class="w-full px-4 py-3 font-body text-sm border-b bg-transparent outline-none transition-colors duration-200 resize-none"
-                  style="border-color: var(--color-szary-jasny); color: var(--color-grafit);"
-                  onfocus="this.style.borderColor='var(--color-terakota)'"
-                  onblur="this.style.borderColor='var(--color-szary-jasny)'"
-                ></textarea>
-              </div>
-
-              <div>
-                <button
-                  type="submit"
-                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 py-4 font-body font-semibold text-sm transition-all duration-200"
-                  style="background: var(--color-grafit); color: var(--color-biel);"
-                  onmouseover="this.style.background='var(--color-terakota)'"
-                  onmouseout="this.style.background='var(--color-grafit)'"
-                >
-                  Wyślij wiadomość
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <!-- Contact info + map -->
-          <div class="reveal delay-2 space-y-10">
-            <!-- Info -->
-            <div class="space-y-8">
-              <div>
-                <p class="font-body text-xs tracking-widest uppercase mb-3" style="color: var(--color-szary);">Adres</p>
-                <p class="font-display font-medium text-lg leading-snug" style="color: var(--color-grafit);">
-                  ul. Myśliwiecka 3/5<br />
-                  00-459 Warszawa
-                </p>
-              </div>
-              <div class="grid grid-cols-2 gap-8">
-                <div>
-                  <p class="font-body text-xs tracking-widest uppercase mb-3" style="color: var(--color-szary);">Telefon</p>
-                  <a href="tel:+48224441100" class="font-display font-medium text-base hover:text-terakota transition-colors" style="color: var(--color-grafit);">
-                    +48 22 444 11 00
-                  </a>
-                </div>
-                <div>
-                  <p class="font-body text-xs tracking-widest uppercase mb-3" style="color: var(--color-szary);">E-mail</p>
-                  <a href="mailto:pracownia@forma-wnetrza.pl" class="font-display font-medium text-sm hover:text-terakota transition-colors" style="color: var(--color-grafit);">
-                    pracownia@<br />forma-wnetrza.pl
-                  </a>
-                </div>
-              </div>
-              <div>
-                <p class="font-body text-xs tracking-widest uppercase mb-3" style="color: var(--color-szary);">Godziny pracy</p>
-                <p class="font-body text-sm leading-relaxed" style="color: var(--color-grafit);">
-                  Poniedziałek – Piątek: 9:00 – 18:00<br />
-                  Sobota: 10:00 – 14:00 (po umówieniu)
-                </p>
-              </div>
-            </div>
-
-            <!-- Map -->
-            <div class="overflow-hidden" style="height: 280px;">
-              <iframe
-                title="Mapa — Forma Wnętrza, ul. Myśliwiecka 3/5, Warszawa"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=21.0150%2C52.2180%2C21.0350%2C52.2280&layer=mapnik&marker=52.2230%2C21.0250"
-                width="100%"
-                height="280"
-                style="border: 0; filter: grayscale(20%) contrast(0.95);"
-                loading="lazy"
-                allowfullscreen
-              ></iframe>
-            </div>
-            <p class="font-body text-xs" style="color: var(--color-szary);">
-              Pracownia mieści się w okolicach Łazienek Królewskich, 5 min od przystanku metra Politechnika.
-            </p>
-          </div>
-        </div>
+      <!-- Section header -->
+      <div class="flex items-center gap-4 mb-4 reveal">
+        <span class="sec-num">06 / Kontakt</span>
+        <div style="flex: 1; height: 1px; background: var(--color-linia);"></div>
       </div>
-    </section>
-  </main>
 
-  <!-- FOOTER -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-0 items-start">
+
+        <!-- Left: heading + contact info -->
+        <div class="md:col-span-4 reveal reveal-delay-1">
+          <h2 style="font-family: var(--font-display); font-weight: 300; font-size: clamp(2.5rem, 5.5vw, 4.5rem); line-height: 1.0; letter-spacing: -0.025em; color: var(--color-grafit); margin-bottom: 2rem;">
+            Porozmawiajmy<br>
+            <em style="font-style: italic; color: var(--color-terakota);">o projekcie</em>
+          </h2>
+
+          <p style="font-family: var(--font-body); font-weight: 300; font-size: 0.9rem; line-height: 1.75; color: var(--color-szary); margin-bottom: 2rem; max-width: 30ch;">
+            Każda współpraca zaczyna się od rozmowy. Napisz do nas lub zadzwoń — odpowiemy w ciągu 24 godzin.
+          </p>
+
+          <div style="border-top: 1px solid var(--color-linia); padding-top: 1.5rem; display: flex; flex-direction: column; gap: 1.2rem;">
+            {[
+              { label: "Adres", val: "ul. Myśliwiecka 3/5\n00-459 Warszawa" },
+              { label: "Telefon", val: "+48 22 444 11 00\n+48 600 200 400" },
+              { label: "E-mail", val: "pracownia@forma-wnetrza.pl" },
+            ].map(info => (
+              <div>
+                <div style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-terakota); margin-bottom: 0.3rem;">{info.label}</div>
+                <div style="font-family: var(--font-body); font-weight: 300; font-size: 0.88rem; color: var(--color-grafit); white-space: pre-line; line-height: 1.65;">{info.val}</div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Hours -->
+          <div style="border-top: 1px solid var(--color-linia); margin-top: 1.5rem; padding-top: 1.5rem;">
+            <div style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-terakota); margin-bottom: 0.8rem;">Godziny pracy</div>
+            {[
+              { day: "Pn – Pt", hours: "9:00 – 18:00" },
+              { day: "Sobota", hours: "10:00 – 14:00 (po umówieniu)" },
+              { day: "Niedziela", hours: "Zamknięte" },
+            ].map(h => (
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem;">
+                <span style="font-family: var(--font-body); font-weight: 300; font-size: 0.85rem; color: var(--color-szary);">{h.day}</span>
+                <span style="font-family: var(--font-body); font-weight: 500; font-size: 0.85rem; color: var(--color-grafit);">{h.hours}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Center: form -->
+        <div class="md:col-span-5 md:col-start-5 reveal reveal-delay-2">
+          <form id="contact-form" class="flex flex-col gap-6" novalidate onsubmit="return false;">
+            <div class="grid grid-cols-2 gap-6">
+              <div>
+                <label style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-szary); display: block; margin-bottom: 0.5rem;">Imię i nazwisko</label>
+                <input type="text" placeholder="Jan Kowalski" class="form-field" />
+              </div>
+              <div>
+                <label style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-szary); display: block; margin-bottom: 0.5rem;">E-mail</label>
+                <input type="email" placeholder="jan@firma.pl" class="form-field" />
+              </div>
+            </div>
+            <div>
+              <label style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-szary); display: block; margin-bottom: 0.5rem;">Telefon</label>
+              <input type="tel" placeholder="+48 600 000 000" class="form-field" />
+            </div>
+            <div>
+              <label style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-szary); display: block; margin-bottom: 0.5rem;">Rodzaj projektu</label>
+              <select class="form-field">
+                <option value="">Wybierz...</option>
+                <option>Projekt kompleksowy</option>
+                <option>Konsultacja</option>
+                <option>Nadzór autorski</option>
+                <option>Inne</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-szary); display: block; margin-bottom: 0.5rem;">Wiadomość</label>
+              <textarea placeholder="Opisz swój projekt — metraż, lokalizacja, planowany termin..." rows="4" class="form-field" style="resize: none;"></textarea>
+            </div>
+
+            <button id="form-submit" type="submit" class="btn-arc self-start" style="margin-top: 0.25rem;">
+              Wyślij zapytanie →
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: map -->
+        <div class="md:col-span-3 md:col-start-10 reveal reveal-delay-3">
+          <div style="border: 1px solid var(--color-linia); overflow: hidden; margin-bottom: 0.75rem;">
+            <iframe
+              src="https://www.openstreetmap.org/export/embed.html?bbox=21.0150%2C52.2180%2C21.0350%2C52.2280&layer=mapnik&marker=52.2230%2C21.0250"
+              width="100%"
+              height="280"
+              style="border: none; display: block; filter: grayscale(30%) sepia(8%);"
+              loading="lazy"
+              title="Mapa — Forma Wnętrza"
+            ></iframe>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-szary);">ul. Myśliwiecka 3/5, Warszawa</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- FOOTER                                    -->
+  <!-- ══════════════════════════════════════════ -->
   <footer style="background: var(--color-grafit);">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b" style="border-color: rgba(255,255,255,0.08);">
-        <!-- Brand -->
-        <div>
-          <p class="font-display font-bold text-xl text-white mb-1">Forma Wnętrza</p>
-          <p class="font-body text-xs tracking-widest uppercase mb-6" style="color: var(--color-bez);">Pracownia Architektury Wnętrz</p>
-          <p class="font-body text-sm leading-relaxed" style="color: var(--color-szary);">
-            Projektujemy wnętrza z myślą o ludziach, którzy je zamieszkują. Estetyka i funkcja w idealnej proporcji.
+    <!-- Top accent -->
+    <div style="height: 1px; background: linear-gradient(90deg, transparent, var(--color-terakota), transparent); opacity: 0.35;"></div>
+
+    <div class="px-6 md:px-10 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-0 mb-12">
+
+        <!-- Brand block -->
+        <div class="md:col-span-4">
+          <div style="font-family: var(--font-display); font-weight: 600; font-style: italic; font-size: 1.6rem; letter-spacing: 0.01em; color: var(--color-biel); margin-bottom: 0.35rem;">Forma Wnętrza</div>
+          <div style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-terakota); margin-bottom: 1.2rem; opacity: 0.7;">Pracownia Architektury Wnętrz</div>
+          <p style="font-family: var(--font-body); font-weight: 300; font-size: 0.85rem; line-height: 1.75; color: rgba(247,245,242,0.4); max-width: 26ch;">
+            Projektujemy wnętrza z myślą o ludziach, którzy je zamieszkują. Od 2012 roku.
           </p>
         </div>
 
-        <!-- Navigation -->
-        <div>
-          <p class="font-body text-xs tracking-widest uppercase mb-6" style="color: var(--color-bez);">Nawigacja</p>
-          <ul class="space-y-3 font-body text-sm" style="color: var(--color-szary);">
-            <li><a href="#o-pracowni" class="hover:text-white transition-colors">O pracowni</a></li>
-            <li><a href="#realizacje" class="hover:text-white transition-colors">Realizacje</a></li>
-            <li><a href="#proces" class="hover:text-white transition-colors">Proces projektowy</a></li>
-            <li><a href="#uslugi" class="hover:text-white transition-colors">Usługi</a></li>
-            <li><a href="#opinie" class="hover:text-white transition-colors">Opinie klientów</a></li>
-            <li><a href="#kontakt" class="hover:text-white transition-colors">Kontakt</a></li>
+        <!-- Nav links -->
+        <div class="md:col-span-3 md:col-start-6">
+          <h4 style="font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-terakota); margin-bottom: 1.2rem;">Nawigacja</h4>
+          <ul style="display: flex; flex-direction: column; gap: 0.6rem;">
+            {["O pracowni", "Realizacje", "Proces projektowy", "Usługi", "Opinie", "Kontakt"].map(item => (
+              <li><a href={`#${item.toLowerCase().replace(/ /g,'-').replace('ę','e').replace('ó','o').replace('ó','o')}`} style="font-family: var(--font-body); font-weight: 300; font-size: 0.85rem; color: rgba(247,245,242,0.35); transition: color 0.2s; text-decoration: none;" onmouseover="this.style.color='rgba(247,245,242,0.8)'" onmouseout="this.style.color='rgba(247,245,242,0.35)'">{item}</a></li>
+            ))}
           </ul>
         </div>
 
-        <!-- Contact -->
-        <div>
-          <p class="font-body text-xs tracking-widest uppercase mb-6" style="color: var(--color-bez);">Dane kontaktowe</p>
-          <ul class="space-y-3 font-body text-sm" style="color: var(--color-szary);">
-            <li>ul. Myśliwiecka 3/5, 00-459 Warszawa</li>
+        <!-- Contact info -->
+        <div class="md:col-span-3 md:col-start-10">
+          <h4 style="font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-terakota); margin-bottom: 1.2rem;">Kontakt</h4>
+          <ul style="display: flex; flex-direction: column; gap: 0.6rem;">
+            <li style="font-family: var(--font-body); font-weight: 300; font-size: 0.85rem; color: rgba(247,245,242,0.35);">ul. Myśliwiecka 3/5</li>
+            <li style="font-family: var(--font-body); font-weight: 300; font-size: 0.85rem; color: rgba(247,245,242,0.35);">00-459 Warszawa</li>
             <li>
-              <a href="tel:+48224441100" class="hover:text-white transition-colors">+48 22 444 11 00</a>
+              <a href="tel:+48224441100" style="font-family: var(--font-body); font-weight: 300; font-size: 0.85rem; color: rgba(247,245,242,0.35); transition: color 0.2s; text-decoration: none;" onmouseover="this.style.color='rgba(247,245,242,0.8)'" onmouseout="this.style.color='rgba(247,245,242,0.35)'">+48 22 444 11 00</a>
             </li>
             <li>
-              <a href="mailto:pracownia@forma-wnetrza.pl" class="hover:text-white transition-colors">pracownia@forma-wnetrza.pl</a>
-            </li>
-            <li class="pt-2">
-              <a
-                href="#kontakt"
-                class="inline-flex items-center gap-2 px-5 py-2.5 font-semibold text-xs transition-all duration-200"
-                style="background: var(--color-terakota); color: var(--color-biel);"
-                onmouseover="this.style.background='#9e4e30'"
-                onmouseout="this.style.background='var(--color-terakota)'"
-              >
-                Umów konsultację
-              </a>
+              <a href="mailto:pracownia@forma-wnetrza.pl" style="font-family: var(--font-body); font-weight: 300; font-size: 0.85rem; color: rgba(247,245,242,0.35); transition: color 0.2s; text-decoration: none;" onmouseover="this.style.color='rgba(247,245,242,0.8)'" onmouseout="this.style.color='rgba(247,245,242,0.35)'">pracownia@forma-wnetrza.pl</a>
             </li>
           </ul>
         </div>
       </div>
 
-      <!-- Footer bottom -->
-      <div class="pt-8 flex flex-wrap items-center justify-between gap-4">
-        <p class="font-body text-xs" style="color: var(--color-szary);">
-          &copy; {new Date().getFullYear()} Forma Wnętrza. Wszelkie prawa zastrzeżone.
+      <!-- Bottom bar -->
+      <div style="border-top: 1px solid rgba(255,255,255,0.07); padding-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+        <p style="font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.1em; color: rgba(247,245,242,0.2);">
+          © {new Date().getFullYear()} Forma Wnętrza · ul. Myśliwiecka 3/5, 00-459 Warszawa
         </p>
-        <p class="font-body text-xs" style="color: var(--color-szary);">
-          Przykładowa strona zrobiona przez <a href="https://stronainternetowa.biz" target="_blank" rel="noopener" class="hover:text-white transition-colors underline underline-offset-2">stronainternetowa.biz</a>
-        </p>
+
+        <!-- CREDIT — obowiązkowy -->
+        <a
+          href="https://stronainternetowa.biz"
+          target="_blank"
+          rel="noopener"
+          style="font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(181,97,63,0.45); transition: color 0.2s; text-decoration: none;"
+          onmouseover="this.style.color='rgba(181,97,63,0.85)'"
+          onmouseout="this.style.color='rgba(181,97,63,0.45)'"
+        >
+          Przykładowa strona zrobiona przez <strong style="font-weight: 700;">stronainternetowa.biz</strong>
+        </a>
       </div>
     </div>
   </footer>
+
 </Layout>
 
 <style>
-  /* Nav scroll behavior */
+  /* Nav transparent → scrolled */
+  #nav {
+    background: transparent;
+    border-bottom: 1px solid transparent;
+  }
   #nav.scrolled {
-    background: color-mix(in srgb, var(--color-biel) 90%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--color-bez);
+    background: color-mix(in srgb, var(--color-biel) 94%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-linia);
   }
 
-  #nav.scrolled a,
-  #nav.scrolled .hamburger-line {
-    color: var(--color-grafit);
-  }
-
-  #nav.scrolled .hamburger-line {
-    background: var(--color-grafit);
-  }
-
-  #nav.scrolled span[style*="color: var(--color-bez)"] {
-    color: var(--color-szary) !important;
-  }
-
-  /* Mobile menu open state */
-  #mobile-menu.open {
-    max-height: 480px;
-  }
-
-  /* Hamburger animation */
-  #menu-toggle.open .hamburger-line:nth-child(1) {
-    transform: translateY(8px) rotate(45deg);
-  }
-  #menu-toggle.open .hamburger-line:nth-child(2) {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  #menu-toggle.open .hamburger-line:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
-  }
-
-  /* Form focus styles */
-  input:focus, textarea:focus, select:focus {
-    outline: none;
-  }
-
-  /* Gallery hover */
-  .group:hover img {
-    transform: scale(1.05);
+  /* Realizacje rows: mobile fallback — stack cols vertically */
+  @media (max-width: 767px) {
+    [style*="grid-template-columns: 5rem"] {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 1rem !important;
+    }
   }
 </style>
 
 <script>
-  // Scroll-based nav
-  const nav = document.getElementById('nav');
-  const handleScroll = () => {
-    if (!nav) return;
-    if (window.scrollY > 60) {
-      nav.classList.add('scrolled');
-    } else {
-      nav.classList.remove('scrolled');
-    }
-  };
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
-
-  // Mobile menu toggle
-  const menuToggle = document.getElementById('menu-toggle');
-  const mobileMenu = document.getElementById('mobile-menu');
-  menuToggle?.addEventListener('click', () => {
-    const isOpen = mobileMenu?.classList.toggle('open');
-    menuToggle.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  // Close mobile menu on link click
-  document.querySelectorAll('.mobile-link').forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu?.classList.remove('open');
-      menuToggle?.classList.remove('open');
-      menuToggle?.setAttribute('aria-expanded', 'false');
-    });
-  });
-
   // Reveal on scroll
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-  );
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  document.querySelectorAll('.reveal').forEach(el => {
-    revealObserver.observe(el);
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  if (nav) {
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  burger?.addEventListener('click', () => mobileMenu?.classList.toggle('hidden'));
+  mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu?.classList.add('hidden')));
+
+  // Form submit feedback
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('form-submit');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (submitBtn) {
+      const orig = submitBtn.textContent;
+      submitBtn.textContent = 'Wysłano — odezwiemy się wkrótce ✓';
+      setTimeout(() => {
+        if (submitBtn) {
+          submitBtn.textContent = orig;
+          form?.reset();
+        }
+      }, 4000);
+    }
   });
 </script>
